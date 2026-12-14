@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-004831-2321-InfiniteVisibleLatticePathWithACompositeCoordinate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4094cf67af47d8e807ba857c3e85b55f3077fe704e6b49106abca9c5f9c2c889",
+      "source": {
+        "revision": "5f0c0aab8d31846bd9da934b8855494dd62b377d",
+        "path": "README.md",
+        "sha256": "9a04cb29087531b4e278c6e83b59f8a152973f125fefdc770cd078504e4a5ca5",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "A survey of problems in combinatorial number theory, p. 114, question beginning “Perhaps I should have asked” in the paragraph on visible lattice points.",
+        "prior_credit": "Paul Erdős posed the strengthened question on p. 114 and credited Stewart in the same paragraph with settling the earlier version that excludes coordinate one. The Formal Conjectures project supplied the baseline formal statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a path to infinity in the graph of visible lattice points such that every vertex on the path has both coordinates greater than $1$ and at least one composite coordinate? The path consists of pairwise distinct vertices $(x_n,y_n)_{n\\ge 0}$ with $x_n+y_n\\to+\\infty$ as $n\\to\\infty$.",
+          "title": "Infinite Paths Through Visible Lattice Points with a Composite Coordinate (Erdős Problem 1212)",
+          "value": "The formalization specifies which vertices remain after deletion, what a unit step may do, and what it means for a path to escape to infinity. It gives a single proposition for checking a proof or disproof."
+        },
+        "zh": {
+          "statement": "在可见格点图中，是否存在一条趋于无穷的路径，使路径上每个点的两个坐标都大于 $1$，且至少一个坐标为合数？路径由两两不同的顶点 $(x_n,y_n)_{n\\ge 0}$ 组成，且当 $n\\to\\infty$ 时，$x_n+y_n\\to+\\infty$。",
+          "title": "经过至少一坐标为合数的可见格点的无穷路径（Erdős 问题 1212）",
+          "value": "形式化明确了删除顶点后图的范围、单位步的走法及路径趋于无穷的含义，使肯定或否定的答案都能用同一命题核对。"
+        }
+      }
+    }
+  }
 }
