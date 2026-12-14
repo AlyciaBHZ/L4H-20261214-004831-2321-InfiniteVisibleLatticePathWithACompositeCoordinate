@@ -18,9 +18,9 @@ Authors: Paul Erdős
 
 Location: A survey of problems in combinatorial number theory, p. 114, question beginning “Perhaps I should have asked” in the paragraph on visible lattice points.
 
-Paul Erdős posed the strengthened question on p. 114 and credited Stewart in the same paragraph with settling the earlier version that excludes coordinate one. The Formal Conjectures project supplied the baseline formal statement.
+Paul Erdős posed the strengthened question on p. 114 and credited Stewart with settling the earlier version that excludes coordinate one. Formal Conjectures supplied the baseline formal statement. Alex Chengyu Li answered the strengthened existence question affirmatively in Theorem 1.1 of Infinite paths in the composite-restricted visible lattice, with a companion Lean formalization giving a simple ray with a limiting coordinate ratio.
 
-Previous manuscript commit: `5f0c0aab8d31846bd9da934b8855494dd62b377d`
+Previous manuscript commit: `727bb8a3c9efb8a17317f5b5fd150c9a294d798c`
 
 ## 中文题名
 
