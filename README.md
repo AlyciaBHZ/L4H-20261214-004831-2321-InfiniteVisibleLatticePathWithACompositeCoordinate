@@ -12,6 +12,32 @@ Paul Erdős, A survey of problems in combinatorial number theory, Annals of Disc
 
 A visible lattice point is a pair of positive integers $(x,y)$ with $\gcd(x,y)=1$. Two visible lattice points are adjacent exactly when one coordinate is the same and the other differs by $1$.
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: A survey of problems in combinatorial number theory, p. 114, question beginning “Perhaps I should have asked” in the paragraph on visible lattice points.
+
+Paul Erdős posed the strengthened question on p. 114 and credited Stewart in the same paragraph with settling the earlier version that excludes coordinate one. The Formal Conjectures project supplied the baseline formal statement.
+
+Previous manuscript commit: `5f0c0aab8d31846bd9da934b8855494dd62b377d`
+
+## 中文题名
+
+经过至少一坐标为合数的可见格点的无穷路径（Erdős 问题 1212）
+
+## 中文题面
+
+在可见格点图中，是否存在一条趋于无穷的路径，使路径上每个点的两个坐标都大于 $1$，且至少一个坐标为合数？路径由两两不同的顶点 $(x_n,y_n)_{n\ge 0}$ 组成，且当 $n\to\infty$ 时，$x_n+y_n\to+\infty$。
+
+## 中文假设
+
+可见格点是满足 $\gcd(x,y)=1$ 的正整数对 $(x,y)$。两个可见格点相邻，当且仅当一个坐标相同、另一个坐标相差 $1$。
+
+## 中文来源说明
+
+Paul Erdős，《组合数论问题综述》，Annals of Discrete Mathematics 第 6 卷（1980 年），第 89–115 页。原问见第 114 页可见格点一段中以“Perhaps I should have asked”开头的句子。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
