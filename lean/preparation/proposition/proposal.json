@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A visible lattice point is a pair of positive integers $(x,y)$ with $\\gcd(x,y)=1$.",
+      "id": "visibility",
+      "lean_fragment": "Nat.gcd p.1 p.2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两个可见格点相邻，当且仅当一个坐标相同、另一个坐标相差 $1$。",
+      "id": "unit-adjacency",
+      "lean_fragment": "let adjacent (p q : ℕ × ℕ) : Prop :=\n  (p.1 = q.1 ∧ (p.2 = q.2 + 1 ∨ q.2 = p.2 + 1)) ∨\n  (p.2 = q.2 ∧ (p.1 = q.1 + 1 ∨ q.1 = p.1 + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使路径上每个点的两个坐标都大于 $1$",
+      "id": "coordinate-lower-bounds",
+      "lean_fragment": "1 < p.1 ∧ 1 < p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least one composite coordinate",
+      "id": "composite-coordinate",
+      "lean_fragment": "(¬ Nat.Prime p.1 ∨ ¬ Nat.Prime p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a path to infinity in the graph of visible lattice points such that every vertex on the path has both coordinates greater than $1$ and at least one composite coordinate?",
+      "id": "path-witness",
+      "lean_fragment": "∃ f : ℕ → ℕ × ℕ,\n  Function.Injective f ∧\n    (∀ n, adjacent (f n) (f (n + 1))) ∧\n    (∀ n, valid (f n)) ∧\n    Filter.Tendsto (fun n => (f n).1 + (f n).2) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "路径由两两不同的顶点 $(x_n,y_n)_{n\\ge 0}$ 组成",
+      "id": "distinct-vertices",
+      "lean_fragment": "Function.Injective f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $n\\to\\infty$ 时，$x_n+y_n\\to+\\infty$。",
+      "id": "escape-to-infinity",
+      "lean_fragment": "Filter.Tendsto (fun n => (f n).1 + (f n).2) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8ef1572aab97ae5686b2ac7201997f9aef8c55e",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks for one simple ray in the restricted graph. It records each legal vertex and unit step and expresses escape by requiring the sum of the coordinates to tend to infinity.",
+      "credit": "Paul Erdős posed the strengthened question in his 1980 survey and credited Stewart with answering the earlier coordinate-one version. Formal Conjectures supplied the baseline statement. Alex Chengyu Li supplied the affirmative answer in Theorem 1.1 and its accompanying Lean formalization.",
+      "motivation": "The visible lattice joins coprime coordinate pairs by unit horizontal and vertical steps. Erdős asked whether it still has a route to infinity after deleting points on the coordinate-one lines and points with two prime coordinates.",
+      "statement": "Is there a path to infinity in the graph of visible lattice points such that every vertex on the path has both coordinates greater than $1$ and at least one composite coordinate? The path consists of pairwise distinct vertices $(x_n,y_n)_{n\\ge 0}$ with $x_n+y_n\\to+\\infty$ as $n\\to\\infty$.",
+      "title": "Infinite Paths Through Visible Lattice Points with a Composite Coordinate (Erdős Problem 1212)"
+    },
+    "zh": {
+      "contribution": "冻结命题用一条简单射线表达这项存在性问题，明确每个顶点和每一步须满足的条件，并以坐标和趋于正无穷表达路径的逃逸。",
+      "credit": "Paul Erdős 在 1980 年的综述中提出加强后的问题，并将只排除坐标一的早先问题的解答归功于 Stewart。Formal Conjectures 提供基准陈述。Alex Chengyu Li 在定理 1.1 及其配套 Lean 形式化中给出肯定答案。",
+      "motivation": "可见格点图用水平和竖直单位步连接互素格点。Erdős 问删去坐标为一的点以及两坐标皆为素数的点后，图中是否还存在一条能走到无穷的路径。",
+      "statement": "在可见格点图中，是否存在一条趋于无穷的路径，使路径上每个点的两个坐标都大于 $1$，且至少一个坐标为合数？路径由两两不同的顶点 $(x_n,y_n)_{n\\ge 0}$ 组成，且当 $n\\to\\infty$ 时，$x_n+y_n\\to+\\infty$。",
+      "title": "经过至少一坐标为合数的可见格点的无穷路径（Erdős 问题 1212）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-004831-2321-InfiniteVisibleLatticePathWithACompositeCoordinate",
+  "review_scope": {
+    "boundary_cases": "任一坐标等于零或一的点、公共因子大于一的点和双素数点被排除。横纵两个方向的正反单位步均允许。",
+    "correspondence": {
+      "conclusion": "存在一条顶点两两不同且最终逃离每个有限坐标和界的路径。证明该闭命题回答是，证明整体否定回答否。",
+      "correspondence": "自然数坐标和有界的点集有限，一条简单射线最终离开每个这类集合。如果把原问的路径宽读为允许重复的逃逸游走，它在度数至多四的图上给出无界连通分量，其从同一起点出发的有限简单路径树包含任意长的分支，可以取一条简单射线。",
+      "definitions": "正象限可见点为互素的有序自然数对。单位邻边只改动一个坐标。两坐标均超过一时，双素数点的补集正是至少一个坐标为合数的点。",
+      "hypotheses": "同一条自然数索引的序列须逐点合法，且每一对相继项须以一条保留的单位边相连。起点自由选取，题目没有外置输入。",
+      "reviewer": "site-review-y1HIjn8IdO-xUShUQsqs9CTM25KsrwYrQuS185fxgUM",
+      "scope": "登记的是加强后的主存在性问题。Stewart 处理的是较早的坐标一限制。原段另询问单调性及转向间步数的统一上界，下一段谈多数起点与有界跳步。Li 覆盖主问，并证明几乎处处存在给定极限比值的射线。",
+      "source_statement": "Paul Erdős 1980 年综述印刷第 114 页可见格点一段中，以 Perhaps I should have asked 引出的句子询问能否走向无穷，同时避开坐标为一和两坐标都是素数的点。"
+    },
+    "dependencies": "Lean 目标导入 Mathlib，使用自然数后继、最大公约数、素性、函数单射和自然数上的向上滤子。来源上的路径等价使用单位格图局部有限及自然数方格有限。",
+    "domains": "索引从零开始遍历全部自然数。格点为两坐标严格大于一的自然数有序对。边为保留顶点之间原格图的单位边。",
+    "nonvacuity": "从四、九依次走到五、九和五、八可验证各局部条件同时可满足。四、七虽合法却孤立，故原问的存在量词有实质内容。",
+    "preparer": "site-publication-a8ef1572aab97ae5686b2ac7201997f9aef8c55e",
+    "reviewer": "site-review-y1HIjn8IdO-xUShUQsqs9CTM25KsrwYrQuS185fxgUM",
+    "source_sha256": "a939771c38aae3f22e77211dc4d135048daffd8cdc6d02d003df095aab48eb62",
+    "target_digest": "4094cf67af47d8e807ba857c3e85b55f3077fe704e6b49106abca9c5f9c2c889"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "A survey of problems in combinatorial number theory, p. 114, question beginning “Perhaps I should have asked” in the paragraph on visible lattice points.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the strengthened question on p. 114 and credited Stewart with settling the earlier version that excludes coordinate one. Formal Conjectures supplied the baseline formal statement. Alex Chengyu Li answered the strengthened existence question affirmatively in Theorem 1.1 of Infinite paths in the composite-restricted visible lattice, with a companion Lean formalization giving a simple ray with a limiting coordinate ratio.",
+    "revision": "a8ef1572aab97ae5686b2ac7201997f9aef8c55e",
+    "sha256": "a939771c38aae3f22e77211dc4d135048daffd8cdc6d02d003df095aab48eb62"
+  },
+  "source_digest": "a939771c38aae3f22e77211dc4d135048daffd8cdc6d02d003df095aab48eb62",
+  "sources": {
+    "README.md": {
+      "sha256": "a939771c38aae3f22e77211dc4d135048daffd8cdc6d02d003df095aab48eb62"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet adjacent (p q : ℕ × ℕ) : Prop :=\n  (p.1 = q.1 ∧ (p.2 = q.2 + 1 ∨ q.2 = p.2 + 1)) ∨\n  (p.2 = q.2 ∧ (p.1 = q.1 + 1 ∨ q.1 = p.1 + 1))\nlet valid (p : ℕ × ℕ) : Prop :=\n  1 < p.1 ∧ 1 < p.2 ∧ Nat.gcd p.1 p.2 = 1 ∧\n    (¬ Nat.Prime p.1 ∨ ¬ Nat.Prime p.2)\n∃ f : ℕ → ℕ × ℕ,\n  Function.Injective f ∧\n    (∀ n, adjacent (f n) (f (n + 1))) ∧\n    (∀ n, valid (f n)) ∧\n    Filter.Tendsto (fun n => (f n).1 + (f n).2) Filter.atTop Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "4094cf67af47d8e807ba857c3e85b55f3077fe704e6b49106abca9c5f9c2c889"
+  },
+  "target_id": "proposition"
+}
